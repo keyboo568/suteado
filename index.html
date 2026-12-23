@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>捨てアド帳</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='3' fill='%230f766e'/%3E%3Cpath d='M4 9l12 9 12-9' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=1.00">
+</head>
+<body>
+<header>
+  <h1>捨てアド帳</h1>
+  <button id="bSet"><span id="dot"></span><span id="status">この端末だけ</span></button>
+</header>
+<main>
+  <form id="fNew" class="card">
+    <label class="wide">用途メモ<input id="iMemo" autocomplete="off" maxlength="500" placeholder="例：〇〇の無料お試し"></label>
+    <label>先頭につける文字（なくてもOK）<input id="iPre" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="例：amazon"></label>
+    <label>個数<input id="iNum" type="number" min="1" max="500" value="1" inputmode="numeric"></label>
+    <button class="main" id="bNew">つくってコピー</button>
+    <p class="err" id="eNew" role="alert"></p>
+  </form>
+  <div class="bar">
+    <input id="iFind" type="search" autocomplete="off" placeholder="アドレス・メモを検索" aria-label="検索">
+    <select id="sShow" aria-label="表示"><option value="on">使用中</option><option value="off">廃止</option><option value="all">すべて</option></select>
+    <button id="bCopy">表示中をコピー</button>
+    <button id="bCsv">CSV</button>
+  </div>
+  <p id="count"></p>
+  <ul id="list"></ul>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="dSet">
+  <h2>設定</h2>
+  <label>メールのドメイン<input id="iDom" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com"></label>
+  <label>GitHubのユーザー名<input id="iOwner" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label>保存用の非公開リポジトリ名<input id="iRepo" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label>トークン<input id="iTok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+  <p class="note">トークンはこの端末のブラウザの中だけに保存され、GitHub以外には送りません。ドメインだけ入れれば、この端末だけでも使えます。</p>
+  <p class="err" id="eSet" role="alert"></p>
+  <div class="row"><button id="bOff" class="danger">この端末から消す</button><button id="bClose">閉じる</button><button id="okSet" class="main">保存する</button></div>
+  <p class="note">版 1.00</p>
+</dialog>
+<script src="app.js?v=1.00"></script>
+</body>
+</html>
